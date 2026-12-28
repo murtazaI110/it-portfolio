@@ -1,0 +1,16 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local notes / sensitive drafts (never commit raw company screenshots or logs)
+private/
+screenshots-raw/
+*.pcap
+*.pcapng
+*.log
+.env
+.env.*
