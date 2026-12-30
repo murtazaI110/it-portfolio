@@ -419,7 +419,7 @@ code {
 .site-nav {
   display: flex;
   align-items: center;
-  scroll-target-group: auto;
+  scroll-initial-target: auto;
 }
 
 .menu-button,
