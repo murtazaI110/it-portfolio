@@ -1,0 +1,62 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/styles.css';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  isHome?: boolean;
+  activeNav?: 'home-lab' | 'case-studies';
+  showCaseStudiesInNav?: boolean;
+}
+
+const {
+  title,
+  description,
+  isHome = false,
+  activeNav,
+  showCaseStudiesInNav = false,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script is:inline>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute("content", saved);
+      }
+    } catch {}
+  </script>
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')}>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <Header
+    isHome={isHome}
+    activeNav={activeNav}
+    showCaseStudiesInNav={showCaseStudiesInNav}
+  />
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <Footer isHome={isHome} />
+
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</body>
+</html>

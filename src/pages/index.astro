@@ -1,0 +1,546 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="IT Support & Infrastructure Portfolio | Murtaza Ikhlas"
+  description="IT Support & Infrastructure professional with 2.5+ years of experience progressing toward System Administration and DevOps. Skills, experience, projects, home lab, and anonymized troubleshooting case studies."
+  isHome={true}
+>
+  <!-- Hero / Introduction -->
+  <section id="top" class="hero" tabindex="-1">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          IT Support &rarr; System Administration &amp; DevOps
+        </span>
+
+        <h1>IT Support &amp; Infrastructure Engineer</h1>
+
+        <p class="hero-lead">
+          IT professional with 2.5+ years of experience supporting Windows, Windows Server,
+          and Linux environments, troubleshooting hardware and networks, administering Active Directory,
+          and documenting infrastructure operations. Building hands-on lab experience toward
+          System Administration and DevOps.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Projects &amp; Lab</a>
+          <a hidden class="btn btn-secondary" href="#case-studies">Case Studies</a>
+        </div>
+
+        <div class="hero-links" aria-label="Profile links">
+          <a href="https://github.com/murtazaI110" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/murtaza-ikhlas-38bb97226" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="#contact">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>Contact</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="summary-panel" aria-label="Career snapshot">
+        <div class="summary-panel-bar">
+          <span>profile.summary</span>
+          <span>snapshot</span>
+        </div>
+        <dl class="summary-list">
+          <div class="summary-row">
+            <dt>Experience</dt>
+            <dd>2.5+ years in IT Support &amp; Infrastructure</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Core Focus</dt>
+            <dd>Windows, Linux, AD/GPO, Networking &amp; Virtualization</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Home Lab</dt>
+            <dd>HP EliteBook 845 G7 &middot; Ubuntu &middot; VMware Workstation</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Education</dt>
+            <dd>BCA, Gujarat University (2024)</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Additional</dt>
+            <dd>Diploma in Cloud Computing (DCC), Jetking Maninagar (2024)</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Direction</dt>
+            <dd>System Administration &amp; DevOps</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Technical Skills -->
+  <section id="skills" class="section" tabindex="-1">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Technical Skills</span>
+        <h2>Core infrastructure capabilities</h2>
+        <p>
+          Hands-on areas developed through production IT support, infrastructure administration,
+          academic study, and home lab practice.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title">Operating Systems</h3>
+          <p>Endpoint and server environments across daily support and lab setups.</p>
+          <ul class="tag-list">
+            <li class="tag">Windows 10/11</li>
+            <li class="tag">Windows Server</li>
+            <li class="tag">Windows Server 2022 (Lab)</li>
+            <li class="tag">Linux (Ubuntu)</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">Directory &amp; Endpoint Management</h3>
+          <p>User lifecycle administration, domain operations, and policy enforcement.</p>
+          <ul class="tag-list">
+            <li class="tag">Active Directory</li>
+            <li class="tag">Domain Joining</li>
+            <li class="tag">Group Policy (GPO)</li>
+            <li class="tag">User Management</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">Networking &amp; Wireless</h3>
+          <p>Local network diagnostics, hardware connectivity, and managed Wi-Fi control.</p>
+          <ul class="tag-list">
+            <li class="tag">Routers &amp; Switches</li>
+            <li class="tag">Wireless Access Points</li>
+            <li class="tag">TP-Link Omada APs</li>
+            <li class="tag">Wi-Fi Access Control</li>
+            <li class="tag">Network Troubleshooting</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">Web &amp; Infrastructure Services</h3>
+          <p>Application hosting checks, firewall rules, and connectivity troubleshooting.</p>
+          <ul class="tag-list">
+            <li class="tag">IIS</li>
+            <li class="tag">Windows Firewall</li>
+            <li class="tag">Port Forwarding</li>
+            <li class="tag">Infrastructure Troubleshooting</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">Virtualization &amp; Lab</h3>
+          <p>Isolated test environments for server, policy, and cross-OS practice.</p>
+          <ul class="tag-list">
+            <li class="tag">VMware Workstation</li>
+            <li class="tag">Virtual Machines</li>
+            <li class="tag">Ubuntu Linux Host</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">IT Operations &amp; Support</h3>
+          <p>Structured troubleshooting, asset tracking, and clear internal documentation.</p>
+          <ul class="tag-list">
+            <li class="tag">Hardware &amp; Software Troubleshooting</li>
+            <li class="tag">IT Asset Management</li>
+            <li class="tag">Helpdesk Operations</li>
+            <li class="tag">Technical Documentation</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education -->
+  <section id="experience" class="section" tabindex="-1">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Experience &amp; Education</span>
+        <h2>Career background</h2>
+        <p>
+          2.5+ years of progressive IT experience paired with formal computer applications
+          and cloud computing coursework.
+        </p>
+      </div>
+
+      <div class="two-col-split">
+        <div>
+          <h3 class="sub-heading">Work Experience</h3>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <h4 class="timeline-role">IT Engineer</h4>
+                <span class="timeline-date">May 2026 &ndash; Present</span>
+              </div>
+              <div class="timeline-org">Impero IT Services</div>
+              <ul class="clean-list">
+                <li>Supported Windows, Windows Server, and Linux systems across daily IT infrastructure operations.</li>
+                <li>Handled hardware, software, and network troubleshooting including routers, switches, and wireless access points.</li>
+                <li>Worked with IIS, Windows Firewall, port forwarding, and infrastructure connectivity troubleshooting.</li>
+                <li>Maintained IT asset records, helpdesk workflows, and technical documentation.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <h4 class="timeline-role">IT Support Engineer</h4>
+                <span class="timeline-date">Jun 2024 &ndash; Apr 2026</span>
+              </div>
+              <div class="timeline-org">QX Global Group</div>
+              <ul class="clean-list">
+                <li>Delivered helpdesk support and hardware, software, and network troubleshooting for Windows 10/11 endpoints.</li>
+                <li>Performed Active Directory user management, domain joining, and Group Policy support tasks.</li>
+                <li>Assisted with wireless access points, TP-Link Omada Wi-Fi access control, and day-to-day network checks.</li>
+                <li>Tracked IT assets and documented recurring fixes and operational procedures.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sub-heading">Education</h3>
+          <div class="edu-stack">
+            <article class="card">
+              <div class="card-meta">
+                <span class="badge">Degree</span>
+                <span class="timeline-date">Completed 2024</span>
+              </div>
+              <h4 class="card-title">Bachelor of Computer Applications (BCA)</h4>
+              <p>Gujarat University</p>
+            </article>
+
+            <article class="card">
+              <div class="card-meta">
+                <span class="badge badge-next">Separate Course</span>
+                <span class="timeline-date">Completed 2024</span>
+              </div>
+              <h4 class="card-title">Diploma in Cloud Computing (DCC)</h4>
+              <p>Jetking Maninagar</p>
+              <p style="font-size: 0.87rem;">
+                Separate diploma course completed alongside my BCA degree.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic & Practical Projects -->
+  <section id="projects" class="section" tabindex="-1">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Projects</span>
+        <h2>Academic &amp; practical work</h2>
+        <p>
+          Selected work spanning academic software development and practical systems
+          administration lab builds.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge">Academic Project</span>
+            <span class="badge badge-ok">Updated 2026</span>
+          </div>
+          <h3 class="card-title">Gym Management System</h3>
+          <p>
+            Web app for managing gym members, payments, attendance and classes. First built
+            during my BCA and updated with current technologies.
+          </p>
+          <ul class="tag-list">
+            <li class="tag">React</li>
+            <li class="tag">Node.js</li>
+            <li class="tag">Express</li>
+            <li class="tag">SQLite</li>
+          </ul>
+          <div class="card-footer">
+            <a class="card-link" href={withBase('projects/gym-management-system')}>
+              View project page &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge badge-ok">Practical Lab</span>
+            <span class="timeline-date">VMware Workstation</span>
+          </div>
+          <h3 class="card-title">Active Directory &amp; Multi-OS Home Lab</h3>
+          <p>
+            Hands-on virtualized environment built on an HP EliteBook 845 G7 running Ubuntu
+            Linux and VMware Workstation to practice Windows Server 2022, Active Directory,
+            Group Policy, Windows 10/11 clients, and Linux virtual machines.
+          </p>
+          <ul class="tag-list">
+            <li class="tag">Windows Server 2022</li>
+            <li class="tag">Active Directory</li>
+            <li class="tag">Group Policy</li>
+            <li class="tag">Linux VMs</li>
+          </ul>
+          <div class="card-footer">
+            <a class="card-link" href={withBase('labs/home-lab-setup')}>
+              Read lab documentation &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Home Lab Documentation -->
+  <section id="home-lab" class="section" tabindex="-1">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Home Lab</span>
+        <h2>Virtualized lab environment</h2>
+        <p>
+          A portable local lab used to test system administration concepts safely before
+          applying knowledge to production infrastructure.
+        </p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="topology-card">
+          <div class="card-meta">
+            <h3 class="card-title">Lab Topology</h3>
+            <span class="badge badge-ok">Local / Isolated</span>
+          </div>
+
+          <div class="topology-stack" role="region" aria-label="Home lab architecture stack">
+            <div class="topo-layer">
+              <span class="topo-layer-label">Hardware Host</span>
+              <div class="topo-layer-title">HP EliteBook 845 G7</div>
+              <div class="topo-layer-sub">Host OS: Ubuntu Linux</div>
+            </div>
+
+            <div class="topo-connector" aria-hidden="true">&darr;</div>
+
+            <div class="topo-layer">
+              <span class="topo-layer-label">Hypervisor</span>
+              <div class="topo-layer-title">VMware Workstation</div>
+              <div class="topo-layer-sub">Isolated virtual machines &amp; snapshot-based testing</div>
+            </div>
+
+            <div class="topo-connector" aria-hidden="true">&darr;</div>
+
+            <div class="topo-vms">
+              <div class="topo-vm">
+                <strong>Windows Server 2022</strong>
+                <span>Active Directory &amp; Group Policy practice</span>
+              </div>
+              <div class="topo-vm">
+                <strong>Windows 10/11 VMs</strong>
+                <span>Domain joining &amp; client policy testing</span>
+              </div>
+              <div class="topo-vm">
+                <strong>Linux VMs</strong>
+                <span>Command-line &amp; OS administration practice</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-stack">
+          <article class="card">
+            <div class="card-meta">
+              <h3 class="card-title">Experiments Practiced</h3>
+              <span class="badge">Ongoing</span>
+            </div>
+            <ul class="clean-list">
+              <li>Installing and configuring Windows Server 2022 in VMware Workstation.</li>
+              <li>Practicing Active Directory user and object administration.</li>
+              <li>Joining Windows 10/11 virtual machines to a lab domain.</li>
+              <li>Testing Group Policy behavior on client machines.</li>
+              <li>Running Linux virtual machines alongside Windows lab systems.</li>
+            </ul>
+            <div class="card-footer">
+              <a class="card-link" href={withBase('labs/home-lab-setup')}>
+                Full lab notes &amp; expansion plan &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anonymized Troubleshooting Case Studies -->
+  <section hidden id="case-studies" class="section" tabindex="-1">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Troubleshooting Case Studies</span>
+        <h2>Real-world problem solving (anonymized)</h2>
+        <p>
+          Structured troubleshooting write-ups covering issue symptoms, investigation steps,
+          root cause, resolution, and documentation takeaways.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter case studies by domain">
+        <button class="filter-btn" type="button" data-case-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-case-filter="identity" aria-pressed="false">AD / GPO</button>
+        <button class="filter-btn" type="button" data-case-filter="network" aria-pressed="false">Wi-Fi / Network</button>
+        <button class="filter-btn" type="button" data-case-filter="infrastructure" aria-pressed="false">IIS / Firewall</button>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="card" data-case-category="identity">
+          <div class="card-meta">
+            <span class="badge badge-draft">Draft Template</span>
+            <span class="tag">AD / GPO</span>
+          </div>
+          <h3 class="card-title">Domain Join &amp; Group Policy Troubleshooting</h3>
+          <p>
+            Template for documenting an anonymized endpoint domain-joining or GPO application
+            issue: symptoms, checks run, root cause, fix, and verification.
+          </p>
+          <div class="card-footer">
+            <a class="card-link" href={withBase('case-studies/template')}>Open template &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-case-category="network">
+          <div class="card-meta">
+            <span class="badge badge-draft">Draft Template</span>
+            <span class="tag">TP-Link Omada</span>
+          </div>
+          <h3 class="card-title">Wi-Fi Access Control Investigation</h3>
+          <p>
+            Template for documenting an anonymized TP-Link Omada access point or Wi-Fi access
+            control troubleshooting scenario with sanitized topology notes.
+          </p>
+          <div class="card-footer">
+            <a class="card-link" href={withBase('case-studies/template')}>Open template &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-case-category="infrastructure">
+          <div class="card-meta">
+            <span class="badge badge-draft">Draft Template</span>
+            <span class="tag">IIS &amp; Firewall</span>
+          </div>
+          <h3 class="card-title">IIS, Windows Firewall &amp; Port Forwarding</h3>
+          <p>
+            Template for documenting an anonymized internal/external connectivity issue involving
+            IIS bindings, Windows Firewall rules, or port forwarding checks.
+          </p>
+          <div class="card-footer">
+            <a class="card-link" href={withBase('case-studies/template')}>Open template &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Journey toward SysAdmin & DevOps -->
+  <section id="learning" class="section" tabindex="-1">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Learning Journey</span>
+        <h2>Progressing toward System Administration &amp; DevOps</h2>
+        <p>
+          A transparent roadmap separating current hands-on strengths from the areas I am
+          actively building toward.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="card stage-card">
+          <div class="card-meta">
+            <span class="badge badge-ok">Current Foundation</span>
+            <span class="stage-index">Stage 01</span>
+          </div>
+          <h3 class="card-title">IT Support &amp; Infrastructure</h3>
+          <ul class="clean-list">
+            <li>Windows 10/11, Windows Server &amp; Linux troubleshooting</li>
+            <li>Active Directory, domain joining &amp; Group Policy</li>
+            <li>Routers, switches, TP-Link Omada APs &amp; Wi-Fi control</li>
+            <li>IIS, Windows Firewall, port forwarding &amp; documentation</li>
+            <li>VMware Workstation multi-OS lab environment</li>
+          </ul>
+        </article>
+
+        <article class="card stage-card">
+          <div class="card-meta">
+            <span class="badge badge-next">Next Focus</span>
+            <span class="stage-index">Stage 02</span>
+          </div>
+          <h3 class="card-title">System Administration</h3>
+          <ul class="clean-list">
+            <li>Deeper Linux server administration and service management</li>
+            <li>Windows Server administration &amp; GPO design best practices</li>
+            <li>Structured scripting and task automation</li>
+            <li>Backup, recovery, monitoring, and log analysis habits</li>
+          </ul>
+        </article>
+
+        <article class="card stage-card">
+          <div class="card-meta">
+            <span class="badge badge-next">Career Goal</span>
+            <span class="stage-index">Stage 03</span>
+          </div>
+          <h3 class="card-title">DevOps Foundations</h3>
+          <ul class="clean-list">
+            <li>Version control workflows and documented infrastructure repos</li>
+            <li>Containers and reproducible deployment environments</li>
+            <li>CI/CD fundamentals and automated testing/checks</li>
+            <li>Infrastructure as Code and cloud platform concepts</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Links -->
+  <section id="contact" class="section" tabindex="-1">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Contact</span>
+        <h2>Connect &amp; profiles</h2>
+        <p>
+          Open to IT Support, IT Infrastructure, and junior System Administration opportunities
+          with a path toward DevOps.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card" href="https://github.com/murtazaI110" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">github.com/murtazaI110</span>
+        </a>
+
+        <a class="contact-card" href="https://www.linkedin.com/in/murtaza-ikhlas-38bb97226" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">linkedin.com/in/murtaza-ikhlas-38bb97226</span>
+        </a>
+
+        <a class="contact-card" href="mailto:murtazaikhlas21@gmail.com">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">murtazaikhlas21@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

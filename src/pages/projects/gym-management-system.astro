@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout title="Gym Management System | Academic Project">
+  <section class="doc-hero">
+    <div class="container-narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('#projects')}>Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>Gym Management System</span>
+      </nav>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 0.85rem;">
+        <span class="badge">Academic Project</span>
+        <span class="badge badge-ok">Updated 2026</span>
+      </div>
+
+      <h1>Gym Management System</h1>
+      <p class="hero-lead" style="margin-block-start: 0.75rem;">
+        A gym management web app that I first built during my BCA and updated in 2026 with current technologies.
+      </p>
+    </div>
+  </section>
+
+  <div class="container-narrow doc-body">
+    <section class="doc-section">
+      <h2>Project Details</h2>
+      <div class="kv-table-wrap">
+        <table class="kv-table">
+          <tbody>
+            <tr>
+              <th scope="row">Type</th>
+              <td>Academic project (BCA), updated 2026</td>
+            </tr>
+            <tr>
+              <th scope="row">Frontend</th>
+              <td>React 19, Tailwind CSS 4, Vite 8</td>
+            </tr>
+            <tr>
+              <th scope="row">Backend</th>
+              <td>Node.js, Express 5</td>
+            </tr>
+            <tr>
+              <th scope="row">Database</th>
+              <td>SQLite</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Overview</h2>
+      <p>
+        The app helps a gym manage its members, payments, attendance and classes from one place.
+        It currently runs locally with sample data.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Key Features</h2>
+      <ul class="clean-list">
+        <li>Admin login</li>
+        <li>Add, search, edit, delete and freeze members</li>
+        <li>Membership plans and payment records (UPI, cash, card)</li>
+        <li>Alerts for expiring and expired memberships</li>
+        <li>Attendance check-in and check-out</li>
+        <li>Trainers and classes with limited seats</li>
+        <li>Dashboard with six months of revenue</li>
+      </ul>
+    </section>
+
+    <div>
+      <a class="btn btn-secondary" href={withBase('#projects')}>&larr; Back to Projects</a>
+    </div>
+  </div>
+</BaseLayout>

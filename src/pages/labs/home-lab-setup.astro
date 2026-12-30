@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout
+  title="Home Lab Setup | IT Infrastructure Portfolio"
+  activeNav="home-lab"
+>
+  <section class="doc-hero">
+    <div class="container-narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('#home-lab')}>Home Lab</a>
+        <span aria-hidden="true">/</span>
+        <span>Setup Documentation</span>
+      </nav>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 0.85rem;">
+        <span class="badge badge-ok">Active Lab</span>
+        <span class="tag">VMware Workstation</span>
+      </div>
+
+      <h1>Virtualized Home Lab Documentation</h1>
+      <p class="hero-lead" style="margin-block-start: 0.75rem;">
+        An isolated multi-OS lab running on an HP EliteBook 845 G7 to practice Windows Server,
+        Active Directory, Group Policy, and Linux administration safely.
+      </p>
+    </div>
+  </section>
+
+  <div class="container-narrow doc-body">
+    <section class="doc-section">
+      <h2>Environment Summary</h2>
+      <div class="kv-table-wrap">
+        <table class="kv-table">
+          <tbody>
+            <tr>
+              <th scope="row">Host Hardware</th>
+              <td>HP EliteBook 845 G7</td>
+            </tr>
+            <tr>
+              <th scope="row">Host OS</th>
+              <td>Ubuntu Linux</td>
+            </tr>
+            <tr>
+              <th scope="row">Hypervisor</th>
+              <td>VMware Workstation</td>
+            </tr>
+            <tr>
+              <th scope="row">Server Guest</th>
+              <td>Windows Server 2022</td>
+            </tr>
+            <tr>
+              <th scope="row">Client Guests</th>
+              <td>Windows 10/11 &amp; Linux virtual machines</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Architecture Overview</h2>
+      <div class="topology-card">
+        <div class="topology-stack">
+          <div class="topo-layer">
+            <span class="topo-layer-label">Hardware</span>
+            <div class="topo-layer-title">HP EliteBook 845 G7</div>
+            <div class="topo-layer-sub">Portable laptop host running Ubuntu Linux</div>
+          </div>
+          <div class="topo-connector" aria-hidden="true">&darr;</div>
+          <div class="topo-layer">
+            <span class="topo-layer-label">Virtualization Layer</span>
+            <div class="topo-layer-title">VMware Workstation</div>
+            <div class="topo-layer-sub">Local isolated virtual machines</div>
+          </div>
+          <div class="topo-connector" aria-hidden="true">&darr;</div>
+          <div class="topo-vms">
+            <div class="topo-vm">
+              <strong>Windows Server 2022</strong>
+              <span>Active Directory &amp; Group Policy labs</span>
+            </div>
+            <div class="topo-vm">
+              <strong>Windows 10/11</strong>
+              <span>Domain join &amp; GPO testing</span>
+            </div>
+            <div class="topo-vm">
+              <strong>Linux VMs</strong>
+              <span>OS &amp; CLI administration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Experiments Log</h2>
+      <ul class="clean-list">
+        <li><strong>Windows Server 2022 Setup:</strong> Installed and configured a Windows Server 2022 virtual machine in VMware Workstation.</li>
+        <li><strong>Active Directory Practice:</strong> Tested core Active Directory and user management tasks inside the isolated lab.</li>
+        <li><strong>Group Policy Testing:</strong> Configured and observed Group Policy behavior on Windows 10/11 client virtual machines.</li>
+        <li><strong>Linux Virtual Machines:</strong> Deployed Linux VMs alongside Windows guests to build comfort across both platforms.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Next Lab Ideas</h2>
+      <ul class="clean-list">
+        <li>Document step-by-step reproducible lab build guides using sanitized lab hostnames.</li>
+        <li>Add backup/snapshot and troubleshooting notes for common lab failures.</li>
+        <li>Explore automation and Linux service administration exercises as part of DevOps progression.</li>
+      </ul>
+    </section>
+
+    <div>
+      <a class="btn btn-secondary" href={withBase('#home-lab')}>&larr; Back to Home Lab</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,88 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  isHome?: boolean;
+  activeNav?: 'home-lab' | 'case-studies';
+  showCaseStudiesInNav?: boolean;
+}
+
+const {
+  isHome = false,
+  activeNav,
+  showCaseStudiesInNav = false,
+} = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a
+      class="site-logo"
+      href={isHome ? '#top' : withBase('')}
+      aria-label={isHome ? 'Home' : 'Back to Portfolio Home'}
+    >
+      <span class="site-logo-prompt" aria-hidden="true">&gt;_</span>
+      <span>Murtaza Ikhlas</span>
+    </a>
+
+    <div class="header-controls">
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        {isHome ? (
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#home-lab">Home Lab</a></li>
+            <li hidden><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#learning">Roadmap</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        ) : (
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href={withBase('#projects')}>Projects</a></li>
+            <li>
+              <a
+                href={withBase('labs/home-lab-setup')}
+                aria-current={activeNav === 'home-lab' ? 'page' : undefined}
+              >Home Lab</a>
+            </li>
+            <li hidden={!showCaseStudiesInNav}>
+              <a
+                href={withBase('case-studies/template')}
+                aria-current={activeNav === 'case-studies' ? 'page' : undefined}
+              >Case Studies</a>
+            </li>
+            <li><a href={withBase('#contact')}>Contact</a></li>
+          </ul>
+        )}
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+        <span class="icon-sun" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </span>
+        <span class="icon-moon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>

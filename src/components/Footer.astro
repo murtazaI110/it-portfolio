@@ -1,0 +1,20 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; <span data-year>2026</span> Murtaza Ikhlas &middot; IT Infrastructure Portfolio</span>
+    {isHome ? (
+      <span>Built with semantic HTML, modern CSS &amp; minimal JS. No confidential data published.</span>
+    ) : (
+      <span><a href={withBase('')}>Back to Home</a></span>
+    )}
+  </div>
+</footer>

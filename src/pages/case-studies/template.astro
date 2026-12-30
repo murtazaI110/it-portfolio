@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout
+  title="Case Study Template (Anonymized) | IT Infrastructure Portfolio"
+  activeNav="case-studies"
+  showCaseStudiesInNav={true}
+>
+  <section class="doc-hero">
+    <div class="container-narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('#case-studies')}>Case Studies</a>
+        <span aria-hidden="true">/</span>
+        <span>Anonymized Template</span>
+      </nav>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 0.85rem;">
+        <span class="badge badge-draft">Reusable Template</span>
+        <span class="badge">Anonymized</span>
+      </div>
+
+      <h1>Troubleshooting Case Study Template</h1>
+      <p class="hero-lead" style="margin-block-start: 0.75rem;">
+        Duplicate this file inside <code>case-studies/</code> for each real-world troubleshooting
+        write-up you publish.
+      </p>
+    </div>
+  </section>
+
+  <div class="container-narrow doc-body">
+    <div class="notice" role="note" style="margin-block-end: 0;">
+      <div>
+        <strong>Sanitization Checklist (Required Before Publishing):</strong> Remove or replace
+        company names, employee names, ticket IDs, internal/public IP addresses, MAC addresses,
+        domain names, Wi-Fi SSIDs/keys, credentials, and confidential screenshots.
+      </div>
+    </div>
+
+    <section class="doc-section">
+      <h2>Case Metadata</h2>
+      <div class="kv-table-wrap">
+        <table class="kv-table">
+          <tbody>
+            <tr>
+              <th scope="row">Domain</th>
+              <td><em>e.g., Active Directory / GPO, TP-Link Omada Wi-Fi, or IIS / Firewall</em></td>
+            </tr>
+            <tr>
+              <th scope="row">Environment</th>
+              <td><em>Generic label (e.g., "Office Windows environment — anonymized")</em></td>
+            </tr>
+            <tr>
+              <th scope="row">Tools Used</th>
+              <td><em>e.g., Event Viewer, Group Policy tools, Omada Controller, Windows Firewall</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>1. Problem &amp; Symptoms</h2>
+      <p><em>Describe what stopped working from a user or service perspective, without identifying details.</em></p>
+    </section>
+
+    <section class="doc-section">
+      <h2>2. Investigation Steps</h2>
+      <ol class="clean-list">
+        <li><em>Step 1: What you checked first and why.</em></li>
+        <li><em>Step 2: Logs, connectivity tests, or configuration checks performed.</em></li>
+        <li><em>Step 3: How you narrowed down the cause.</em></li>
+      </ol>
+    </section>
+
+    <section class="doc-section">
+      <h2>3. Root Cause</h2>
+      <p><em>Summarize the verified root cause clearly and concisely.</em></p>
+    </section>
+
+    <section class="doc-section">
+      <h2>4. Resolution &amp; Verification</h2>
+      <p><em>Explain the exact change made to resolve the issue and how you confirmed it stayed resolved.</em></p>
+    </section>
+
+    <section class="doc-section">
+      <h2>5. Documentation &amp; Prevention</h2>
+      <p><em>What checklist, runbook note, or policy lesson did you take away from this incident?</em></p>
+    </section>
+
+    <div>
+      <a class="btn btn-secondary" href={withBase('#case-studies')}>&larr; Back to Case Studies</a>
+    </div>
+  </div>
+</BaseLayout>
