@@ -1286,6 +1286,60 @@ code {
     opacity: 1;
     transform: none;
   }
+
+  /* Reusable button lightning pulse */
+  .lightning-host {
+    position: relative;
+  }
+
+  .lightning-svg {
+    position: absolute;
+    inset: -3px;
+    inline-size: calc(100% + 6px);
+    block-size: calc(100% + 6px);
+    pointer-events: none;
+    overflow: visible;
+    z-index: 2;
+  }
+
+  .lightning-bolt {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 4px var(--accent));
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    animation: lightning-pulse 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .lightning-bolt--cross {
+    stroke-width: 1.25;
+    opacity: 0.85;
+  }
+
+  @keyframes lightning-pulse {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 280;
+    }
+
+    25% {
+      opacity: 1;
+    }
+
+    70% {
+      opacity: 0.95;
+      stroke-dashoffset: 0;
+    }
+
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -40;
+    }
+  }
 }
 
 .footer-inner {
@@ -1308,7 +1362,8 @@ code {
   .hero-actions,
   .filter-bar,
   .theme-toggle,
-  .menu-button {
+  .menu-button,
+  .lightning-svg {
     display: none !important;
   }
 

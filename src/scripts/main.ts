@@ -135,12 +135,15 @@ if (header && headerInner && siteMenu) {
     window.addEventListener('resize', () => measureHeader(true));
   }
 
-  // Close mobile popover after clicking an in-page link
+  // Close mobile popover after clicking a cross-page link
+  // (in-page section links close after the brief lightning pulse)
   siteMenu.addEventListener('click', (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest('a');
     if (!link) return;
+    const href = link.getAttribute('href') ?? '';
+    if (href.startsWith('#') && !prefersReducedMotion) return;
     if (siteMenu.hasAttribute('popover') && typeof siteMenu.hidePopover === 'function') {
       try {
         siteMenu.hidePopover();
@@ -373,7 +376,112 @@ if (revealTargets.length > 0 && !prefersReducedMotion && 'IntersectionObserver' 
 }
 
 // -------------------------------------------------------------------------
-// 6. Dynamic copyright year
+// 6. Button lightning effect on menu & section-jump clicks
+// -------------------------------------------------------------------------
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const LIGHTNING_SCROLL_DELAY_MS = 180;
+
+const triggerLightning = (host: HTMLElement): void => {
+  const existing = host.querySelector(':scope > .lightning-svg');
+  if (existing) existing.remove();
+
+  host.classList.add('lightning-host');
+
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'lightning-svg');
+  svg.setAttribute('viewBox', '0 0 100 40');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const perimeterBolt = document.createElementNS(SVG_NS, 'path');
+  perimeterBolt.setAttribute('class', 'lightning-bolt');
+  perimeterBolt.setAttribute(
+    'd',
+    'M 3 3 L 26 1.5 L 34 4 L 68 2 L 97 3 L 98.5 18 L 96 24 L 97 37 L 70 38.5 L 58 36 L 28 38 L 3 37 L 1.5 22 L 4 15 Z'
+  );
+
+  const crossBolt = document.createElementNS(SVG_NS, 'path');
+  crossBolt.setAttribute('class', 'lightning-bolt lightning-bolt--cross');
+  crossBolt.setAttribute('d', 'M 3 25 L 24 14 L 36 22 L 58 9 L 71 19 L 97 11');
+
+  svg.append(perimeterBolt, crossBolt);
+  host.append(svg);
+
+  const cleanup = (): void => {
+    svg.remove();
+  };
+
+  perimeterBolt.addEventListener('animationend', cleanup, { once: true });
+  window.setTimeout(cleanup, 460);
+};
+
+if (!prefersReducedMotion) {
+  document.addEventListener('click', (event: MouseEvent) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const menuBtn = target.closest<HTMLButtonElement>('.menu-button');
+    if (menuBtn) {
+      triggerLightning(menuBtn);
+      return;
+    }
+
+    const anchor = target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!anchor) return;
+
+    const hash = anchor.getAttribute('href');
+    if (!hash || hash === '#') return;
+
+    const sectionTarget = document.querySelector<HTMLElement>(hash);
+    if (!sectionTarget) return;
+
+    event.preventDefault();
+    triggerLightning(anchor);
+
+    window.setTimeout(() => {
+      if (siteMenu && siteMenu.hasAttribute('popover') && typeof siteMenu.hidePopover === 'function') {
+        try {
+          siteMenu.hidePopover();
+        } catch {
+          // Safe no-op if already closed
+        }
+      }
+
+      if (window.location.hash !== hash) {
+        history.pushState(null, '', hash);
+      }
+
+      sectionTarget.scrollIntoView({ behavior: 'smooth' });
+      sectionTarget.focus({ preventScroll: true });
+
+      if (anchor.closest('.site-menu')) {
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('.site-menu a[href^="#"]')) {
+          const isCurrent = link === anchor;
+          link.classList.toggle('target-current', isCurrent);
+          if (isCurrent) {
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+      }
+    }, LIGHTNING_SCROLL_DELAY_MS);
+  });
+}
+
+// -------------------------------------------------------------------------
+// 7. Dynamic copyright year
 // -------------------------------------------------------------------------
 const yearEl = document.querySelector<HTMLElement>('[data-year]');
 if (yearEl) {
